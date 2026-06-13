@@ -1,48 +1,266 @@
 <div class="works-section">
   <div class="works-inner">
+
+    <!-- Section header -->
     <div class="section-header">
-      <p class="section-eyebrow">Selected Works</p>
+      <p class="section-eyebrow">Portfolio</p>
       <h2 class="section-title">The work<br>speaks <span class="accent">for itself.</span></h2>
     </div>
 
-    <div class="works-grid">
-      <div
-        class="work-card"
-        *ngFor="let w of works; let i = index"
-        (mouseenter)="onHoverStart(i)"
-        (mouseleave)="onHoverEnd(i)">
+    <!-- Tab switcher -->
+    <div class="tab-bar">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'logos'"
+        (click)="setTab('logos')">
+        <span class="tab-icon">✦</span> Logo Design
+        <span class="tab-count">{{ logos.length }}</span>
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'jerseys'"
+        (click)="setTab('jerseys')">
+        <span class="tab-icon">◈</span> Jersey Design
+        <span class="tab-count">{{ jerseys.length }}</span>
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'social'"
+        (click)="setTab('social')">
+        <span class="tab-icon">◉</span> Social Media
+        <span class="tab-count">{{ socialPosts.length }}</span>
+      </button>
+    </div>
 
-        <!-- Image / slideshow -->
-        <div class="card-img-wrap">
-          <img
-            [src]="currentImg(i)"
-            [alt]="w.title"
-            class="card-img">
+    <!-- ═══════════════════════════════ LOGOS ═══════════════════════════════ -->
+    <div class="tab-panel" *ngIf="activeTab === 'logos'">
+      <div class="logos-grid">
+        <button
+          class="logo-card"
+          *ngFor="let logo of logos; let i = index"
+          (click)="openLogo(logo)"
+          [style.animation-delay]="(i * 0.07) + 's'">
 
-          <!-- Slideshow dots -->
-          <div class="slide-dots" *ngIf="hoverIntervalMap[i]">
-            <span
-              *ngFor="let img of w.images; let j = index"
-              class="slide-dot"
-              [class.active]="(hoverIndexMap[i] || 0) === j">
-            </span>
+          <!-- ── Logo thumbnail image ── -->
+          <div class="logo-thumb-wrap">
+            <img [src]="logo.thumb" [alt]="logo.name" class="logo-thumb">
           </div>
 
-          <!-- View link overlay -->
-          <a [href]="w.link" class="card-overlay" target="_blank" rel="noopener">
-            <span>View Project</span>
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </a>
-        </div>
+          <div class="logo-meta">
+            <span class="logo-name">{{ logo.name }}</span>
+            <span class="logo-industry">{{ logo.industry }}</span>
+            <div class="logo-year">{{ logo.year }}</div>
+          </div>
 
-        <!-- Card info -->
-        <div class="card-info">
-          <span class="card-category">{{ w.category }}</span>
-          <h3 class="card-title">{{ w.title }}</h3>
+          <div class="logo-view-hint">View Case Study →</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ JERSEYS ══════════════════════════════ -->
+    <div class="tab-panel" *ngIf="activeTab === 'jerseys'">
+      <div class="jerseys-grid">
+        <button
+          class="jersey-card"
+          *ngFor="let j of jerseys; let i = index"
+          (click)="openJersey(j)"
+          [style.animation-delay]="(i * 0.08) + 's'">
+
+          <!-- ── Jersey thumbnail ── -->
+          <div class="jersey-img-wrap">
+            <img [src]="j.thumb" [alt]="j.name" class="jersey-img">
+            <div class="jersey-overlay">
+              <span>View Design</span>
+            </div>
+          </div>
+
+          <div class="jersey-info">
+            <span class="jersey-name">{{ j.name }}</span>
+            <span class="jersey-sport">{{ j.sport }}</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ SOCIAL ═══════════════════════════════ -->
+    <div class="tab-panel" *ngIf="activeTab === 'social'">
+      <div class="social-grid">
+        <button
+          class="social-card"
+          *ngFor="let p of socialPosts; let i = index"
+          (click)="openLightbox(p.thumb)"
+          [style.animation-delay]="(i * 0.05) + 's'">
+
+          <!-- ── Social post image ── -->
+          <div class="social-img-wrap">
+            <img [src]="p.thumb" [alt]="p.client" class="social-img">
+            <div class="social-overlay">
+              <span
+                class="platform-badge"
+                [style.background]="platformColor(p.platform)">
+                {{ p.platform }}
+              </span>
+            </div>
+          </div>
+
+          <div class="social-meta">
+            <span class="social-client">{{ p.client }}</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /works-inner -->
+</div><!-- /works-section -->
+
+
+<!-- ═══════════════════ LOGO CASE STUDY MODAL ═══════════════════ -->
+<div class="modal-backdrop" [class.open]="selectedLogo" (click)="closeLogo()">
+  <div class="modal-panel logo-modal" (click)="$event.stopPropagation()" *ngIf="selectedLogo">
+
+    <!-- Close -->
+    <button class="modal-close" (click)="closeLogo()">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="modal-title-block">
+        <span class="modal-eyebrow">Logo Design Case Study</span>
+        <h3 class="modal-title">{{ selectedLogo.name }}</h3>
+        <p class="modal-sub">{{ selectedLogo.industry }} · {{ selectedLogo.year }}</p>
+      </div>
+
+      <!-- Color palette -->
+      <div class="color-palette">
+        <span class="palette-label">Palette</span>
+        <div class="palette-swatches">
+          <div
+            class="swatch"
+            *ngFor="let c of selectedLogo.colors"
+            [style.background]="c"
+            [title]="c">
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- Main gallery image -->
+    <div class="gallery-main">
+      <img
+        [src]="selectedLogo.gallery[galleryIndex]"
+        [alt]="selectedLogo.name"
+        class="gallery-main-img"
+        (click)="openLightbox(selectedLogo.gallery[galleryIndex])">
+
+      <!-- Prev / Next -->
+      <button
+        class="gallery-arrow left"
+        (click)="prevGallery(selectedLogo.gallery.length)"
+        *ngIf="selectedLogo.gallery.length > 1">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button
+        class="gallery-arrow right"
+        (click)="nextGallery(selectedLogo.gallery.length)"
+        *ngIf="selectedLogo.gallery.length > 1">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <span class="gallery-counter">
+        {{ galleryIndex + 1 }} / {{ selectedLogo.gallery.length }}
+      </span>
+    </div>
+
+    <!-- Thumbnail strip -->
+    <div class="gallery-thumbs" *ngIf="selectedLogo.gallery.length > 1">
+      <button
+        class="gallery-thumb"
+        *ngFor="let img of selectedLogo.gallery; let i = index"
+        [class.active]="i === galleryIndex"
+        (click)="setGalleryIndex(i)">
+        <img [src]="img" [alt]="'Slide ' + (i+1)">
+      </button>
+    </div>
+
   </div>
+</div>
+
+
+<!-- ═══════════════════ JERSEY MODAL ═══════════════════ -->
+<div class="modal-backdrop" [class.open]="selectedJersey" (click)="closeJersey()">
+  <div class="modal-panel jersey-modal" (click)="$event.stopPropagation()" *ngIf="selectedJersey">
+
+    <button class="modal-close" (click)="closeJersey()">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="modal-header">
+      <div class="modal-title-block">
+        <span class="modal-eyebrow">Jersey Design</span>
+        <h3 class="modal-title">{{ selectedJersey.name }}</h3>
+        <p class="modal-sub">{{ selectedJersey.sport }}</p>
+      </div>
+    </div>
+
+    <!-- Jersey gallery -->
+    <div class="gallery-main">
+      <img
+        [src]="selectedJersey.gallery[galleryIndex]"
+        [alt]="selectedJersey.name"
+        class="gallery-main-img"
+        (click)="openLightbox(selectedJersey.gallery[galleryIndex])">
+
+      <button
+        class="gallery-arrow left"
+        (click)="prevGallery(selectedJersey.gallery.length)"
+        *ngIf="selectedJersey.gallery.length > 1">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button
+        class="gallery-arrow right"
+        (click)="nextGallery(selectedJersey.gallery.length)"
+        *ngIf="selectedJersey.gallery.length > 1">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <span class="gallery-counter">
+        {{ galleryIndex + 1 }} / {{ selectedJersey.gallery.length }}
+      </span>
+    </div>
+
+    <div class="gallery-thumbs" *ngIf="selectedJersey.gallery.length > 1">
+      <button
+        class="gallery-thumb"
+        *ngFor="let img of selectedJersey.gallery; let i = index"
+        [class.active]="i === galleryIndex"
+        (click)="setGalleryIndex(i)">
+        <img [src]="img" [alt]="'Shot ' + (i+1)">
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════ LIGHTBOX (full image) ═══════════════════ -->
+<div class="lightbox" [class.open]="lightboxImg" (click)="closeLightbox()">
+  <button class="lightbox-close" (click)="closeLightbox()">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <img *ngIf="lightboxImg" [src]="lightboxImg" alt="Full view" (click)="$event.stopPropagation()">
 </div>
