@@ -14,10 +14,9 @@ export class HeroReelComponent implements OnInit, OnDestroy {
   // Replace the placeholder paths with your actual image paths in src/assets/images/
   reelImages = [
     { src: 'assets/images/reel-1.jpg', label: 'Brand Identity' },
-    { src: 'assets/images/reel-2.jpg', label: 'Web Design'     },
-    { src: 'assets/images/reel-3.jpg', label: 'Photography'    },
-    { src: 'assets/images/reel-4.jpg', label: 'Motion'         },
-    { src: 'assets/images/reel-5.jpg', label: 'UI/UX'          },
+    { src: 'assets/images/reel-2.jpg', label: 'Logo Design'     },
+    { src: 'assets/images/reel-3.jpg', label: 'Social Media Post'    },
+    { src: 'assets/images/reel-4.jpg', label: 'Video Editing'         },
   ];
 
   currentIndex = 0;

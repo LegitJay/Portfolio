@@ -1,34 +1,30 @@
-/* You can add global styles to this file, and also import other style files */
-/* ============================================================
-   GLOBAL STYLES — Portfolio
-   ============================================================ */
-
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap');
 
 :root {
-  --black:      #0a0d0b;
-  --deep:       #0f1a12;
-  --forest:     #1a2e1e;
-  --moss:       #2d5a35;
-  --sage:       #4a8c54;
-  --mist:       #a8c5ab;
-  --white:      #f0f4f1;
-  --off-white:  #dce8de;
-  --accent:     #6fcf7a;
+  --black:     #0a0d0b;
+  --deep:      #0f1a12;
+  --forest:    #1a2e1e;
+  --moss:      #2d5a35;
+  --sage:      #4a8c54;
+  --mist:      #a8c5ab;
+  --white:     #f0f4f1;
+  --off-white: #dce8de;
+  --accent:    #6fcf7a;
 
   --font-display: 'Syne', sans-serif;
   --font-body:    'Space Grotesk', sans-serif;
+
+  /* Spacing scale */
+  --section-pad-x: clamp(1.25rem, 5vw, 3rem);
+  --section-pad-y: clamp(4rem, 10vw, 8rem);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  font-size: 16px;
 }
 
 body {
@@ -36,20 +32,13 @@ body {
   color: var(--white);
   font-family: var(--font-body);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-::selection {
-  background: var(--moss);
-  color: var(--white);
-}
+img { max-width: 100%; display: block; }
 
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: var(--black);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--moss);
-  border-radius: 2px;
-}
+::selection { background: var(--moss); color: var(--white); }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--moss); border-radius: 2px; }

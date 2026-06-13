@@ -30,52 +30,60 @@ export class WorksComponent {
       link: '#'
     },
     {
-      title: 'TechNest Website',
-      category: 'Web Design',
+      title: 'Dimension Point',
+      category: 'Logo Design',
       images: [
-        'assets/images/work-2a.jpg',
-        'assets/images/work-2b.jpg',
-        'assets/images/work-2c.jpg',
+        'assets/images/dimension-point/dp1.png',
+        'assets/images/dimension-point/dp3.png',
+        'assets/images/dimension-point/dp4.png',
+        'assets/images/dimension-point/dp5.jpg',
+        'assets/images/dimension-point/dp2.png',
       ],
       link: '#'
     },
     {
-      title: 'Verve Motion Reel',
-      category: 'Motion',
+      title: 'MDRRMO Pilar Surigao Del Norte',
+      category: 'Logo Design',
       images: [
-        'assets/images/work-3a.jpg',
-        'assets/images/work-3b.jpg',
-        'assets/images/work-3c.jpg',
+        'assets/images/mdrrmo-sdn/MDDRRMO-02.jpg',
+        'assets/images/mdrrmo-sdn/MDDRRMO-03.jpg',
+        'assets/images/mdrrmo-sdn/MDDRRMO-04.jpg',
+        'assets/images/mdrrmo-sdn/MDDRRMO-05.jpg',
+        'assets/images/mdrrmo-sdn/MDDRRMO-06.jpg',
+        'assets/images/mdrrmo-sdn/MDDRRMO-07.jpg',
       ],
       link: '#'
     },
     {
-      title: 'Spire App UI',
-      category: 'UI/UX',
+      title: 'Jersey Designs',
+      category: 'Jersey Design',
       images: [
-        'assets/images/work-4a.jpg',
-        'assets/images/work-4b.jpg',
-        'assets/images/work-4c.jpg',
+        'assets/images/jersey-design/jersey1.jpg',
+        'assets/images/jersey-design/jersey2.jpg',
+        'assets/images/jersey-design/jersey3.jpg',
+        'assets/images/jersey-design/jersey4.jpg',
       ],
       link: '#'
     },
     {
-      title: 'Kombucha Label Series',
-      category: 'Packaging',
+      title: 'Panovelo',
+      category: 'Logo Design',
       images: [
-        'assets/images/work-5a.jpg',
-        'assets/images/work-5b.jpg',
-        'assets/images/work-5c.jpg',
+        'assets/images/panovelo/pano1.jpg',
+        'assets/images/panovelo/pano2.jpg',
+        'assets/images/panovelo/pano3.jpg',
+        'assets/images/panovelo/pano4.jpg',
       ],
       link: '#'
     },
     {
-      title: 'Pulse Dashboard',
-      category: 'Web App',
+      title: 'Pine Whisk',
+      category: 'Logo Design',
       images: [
-        'assets/images/work-6a.jpg',
-        'assets/images/work-6b.jpg',
-        'assets/images/work-6c.jpg',
+        'assets/images/pine-whisk/pine1.jpg',
+        'assets/images/pine-whisk/pine2.jpg',
+        'assets/images/pine-whisk/pine3.jpg',
+        'assets/images/pine-whisk/pine4.jpg',
       ],
       link: '#'
     },

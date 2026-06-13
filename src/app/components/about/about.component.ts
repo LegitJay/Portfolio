@@ -11,13 +11,13 @@ import { CommonModule } from '@angular/common';
 export class AboutComponent {
   // ── ADD YOUR STATS HERE ──
   stats = [
-    { value: '4+',  label: 'Years of Experience' },
-    { value: '60+', label: 'Projects Completed'  },
+    { value: '1+',  label: 'Year of Experience' },
+    { value: '50+', label: 'Projects Completed'  },
     { value: '30+', label: 'Happy Clients'        },
   ];
 
   // ── REPLACE: Your skills/tools ──
-  skills = ['Figma', 'Angular', 'GSAP', 'Branding', 'After Effects', 'Tailwind'];
+  skills = ['Photoshop', 'Illustrator', 'Figma', 'Canva', 'Capcut'];
 
   imageHovered = false;
 }

@@ -1,42 +1,42 @@
 .works-section {
-  padding: 8rem 3rem;
+  padding: var(--section-pad-y) var(--section-pad-x);
   background: var(--forest);
 }
 
 .works-inner {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
 }
 
-.section-header {
-  margin-bottom: 4rem;
-}
+.section-header { margin-bottom: clamp(2rem, 6vw, 4rem); }
 
 .section-eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 1rem;
+  margin-bottom: 0.8rem;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--white);
-
   .accent { color: var(--accent); }
 }
 
-/* Grid */
+/* Responsive grid:
+   Desktop  → 3 columns
+   Tablet   → 2 columns
+   Mobile   → 1 column  */
 .works-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
 }
 
 .work-card {
@@ -45,12 +45,11 @@
   overflow: hidden;
   cursor: pointer;
   border: 1px solid rgba(74, 140, 84, 0.1);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transition: transform 0.4s, box-shadow 0.4s;
 
   &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
     .card-img { transform: scale(1.06); }
     .card-overlay { opacity: 1; }
   }
@@ -65,31 +64,27 @@
 .card-img {
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease, opacity 0.3s ease;
+  transition: transform 0.6s ease;
   display: block;
 }
 
 /* Slide dots */
 .slide-dots {
   position: absolute;
-  bottom: 0.8rem;
-  left: 50%;
+  bottom: 0.6rem; left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 5px;
+  gap: 4px;
   z-index: 3;
 }
 
 .slide-dot {
   width: 5px; height: 5px;
   border-radius: 50%;
-  background: rgba(240, 244, 241, 0.4);
+  background: rgba(240, 244, 241, 0.35);
   transition: background 0.3s, transform 0.3s;
 
-  &.active {
-    background: var(--accent);
-    transform: scale(1.4);
-  }
+  &.active { background: var(--accent); transform: scale(1.4); }
 }
 
 /* View overlay */
@@ -103,49 +98,50 @@
   justify-content: center;
   gap: 0.5rem;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.4s;
   text-decoration: none;
   backdrop-filter: blur(2px);
 
   span {
-    font-family: var(--font-body);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--white);
   }
 
-  svg {
-    width: 28px; height: 28px;
-    color: var(--accent);
-  }
+  svg { width: 26px; height: 26px; color: var(--accent); }
 }
 
 /* Card info */
 .card-info {
-  padding: 1.2rem 1.4rem 1.4rem;
+  padding: clamp(0.9rem, 3vw, 1.4rem);
 }
 
 .card-category {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
 }
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
   font-weight: 700;
   color: var(--white);
   letter-spacing: -0.01em;
 }
 
+/* ── BREAKPOINTS ── */
+
+@media (max-width: 860px) {
+  .works-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 480px) {
-  .works-section { padding: 5rem 1.5rem; }
   .works-grid { grid-template-columns: 1fr; }
 }
