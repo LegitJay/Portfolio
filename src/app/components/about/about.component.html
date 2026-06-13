@@ -1,0 +1,70 @@
+<div class="about-section">
+  <div class="about-inner">
+    <!-- Left: image block -->
+    <div class="about-visual">
+      <div
+        class="img-wrapper"
+        (mouseenter)="imageHovered = true"
+        (mouseleave)="imageHovered = false">
+
+        <!-- ── ADD YOUR MAIN PHOTO: Replace src/assets/images/about-main.jpg ── -->
+        <img
+          class="img-main"
+          [class.hidden]="imageHovered"
+          src="assets/images/about-main.jpg"
+          alt="Portrait photo">
+
+        <!-- ── ADD YOUR HOVER PHOTO: Replace src/assets/images/about-hover.jpg ── -->
+        <img
+          class="img-hover"
+          [class.visible]="imageHovered"
+          src="assets/images/about-hover.jpg"
+          alt="Fun portrait photo">
+
+        <div class="img-border-deco"></div>
+        <div class="img-label">{{ imageHovered ? '&amp; this is me too :)' : 'That\'s me →' }}</div>
+      </div>
+    </div>
+
+    <!-- Right: copy -->
+    <div class="about-copy">
+      <p class="section-eyebrow">About Me</p>
+
+      <!-- ── REPLACE: Your name ── -->
+      <h2 class="about-name">Your Name<span class="dot">.</span></h2>
+
+      <!-- ── REPLACE: Your role/title ── -->
+      <p class="about-role">Creative Designer &amp; Front-End Developer</p>
+
+      <!-- ── REPLACE: Your bio paragraph ── -->
+      <p class="about-bio">
+        I design and build things that people actually want to use.
+        Based in the Philippines, I blend visual craft with clean code
+        to create brands and digital products that feel alive.
+        If it looks good and works well, that's the goal.
+      </p>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat" *ngFor="let s of stats">
+          <span class="stat-value">{{ s.value }}</span>
+          <span class="stat-label">{{ s.label }}</span>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="skills-row">
+        <span class="skill-tag" *ngFor="let sk of skills">{{ sk }}</span>
+      </div>
+
+      <!-- Download CV button -->
+      <!-- ── REPLACE: Add your CV file to src/assets/ and update the href ── -->
+      <a class="cv-btn" href="assets/your-cv.pdf" download>
+        Download CV
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M10 3v10m-4-4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,231 @@
+.hero-reel {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Background reel */
+.reel-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.reel-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.2s ease, transform 6s ease;
+
+  &.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.reel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 13, 11, 0.85) 0%,
+    rgba(15, 26, 18, 0.6) 50%,
+    rgba(10, 13, 11, 0.75) 100%
+  );
+}
+
+/* Progress dots */
+.reel-dots {
+  position: absolute;
+  right: 2.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}
+
+.dot {
+  width: 3px;
+  height: 20px;
+  background: rgba(240, 244, 241, 0.25);
+  border-radius: 2px;
+  transition: background 0.5s, height 0.5s;
+
+  &.active {
+    background: var(--accent);
+    height: 36px;
+  }
+}
+
+/* Reel label */
+.reel-label {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  z-index: 2;
+
+  .label-text {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+}
+
+/* Hero content */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 3rem;
+  padding-top: 5rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+
+  .line {
+    display: block;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    opacity: 0;
+    animation: fadeUp 0.8s forwards;
+    letter-spacing: -0.03em;
+
+    &:nth-child(1) { animation-delay: 0.45s; }
+    &:nth-child(2) { animation-delay: 0.6s;  }
+    &:nth-child(3) { animation-delay: 0.75s; }
+
+    &.accent { color: var(--accent); }
+  }
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--mist);
+  letter-spacing: 0.05em;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s forwards;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.1s forwards;
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--moss);
+  border: none;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.8rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+
+  svg { width: 18px; transition: transform 0.3s; }
+
+  &:hover {
+    background: var(--sage);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(74, 140, 84, 0.35);
+    svg { transform: translate(3px, -3px); }
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(240, 244, 241, 0.25);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.8rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(111, 207, 122, 0.05);
+  }
+}
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 2;
+
+  span {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+    writing-mode: vertical-rl;
+  }
+
+  .scroll-line {
+    width: 1.5px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50%       { opacity: 0.4; transform: scaleY(0.6); }
+}
+
+@media (max-width: 768px) {
+  .hero-content { padding: 0 1.5rem; padding-top: 5rem; }
+  .reel-dots, .reel-label { display: none; }
+  .scroll-hint { left: 1.5rem; }
+}

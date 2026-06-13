@@ -1,0 +1,40 @@
+<nav [class.scrolled]="scrolled">
+  <!-- ── LOGO: Replace "YN" with your initials or logo ── -->
+  <div class="logo" (click)="scrollTo('#hero')">
+    <span class="logo-mark">YN</span>
+    <span class="logo-dot"></span>
+  </div>
+
+  <!-- Desktop nav -->
+  <ul class="nav-links">
+    <li *ngFor="let item of navItems">
+      <button (click)="scrollTo(item.anchor)" class="nav-btn">
+        <span class="nav-text">{{ item.label }}</span>
+        <span class="nav-underline"></span>
+      </button>
+    </li>
+  </ul>
+
+  <!-- Hire me CTA -->
+  <button class="cta-btn" (click)="scrollTo('#contact')">
+    <span>Hire Me</span>
+    <svg viewBox="0 0 20 20" fill="none">
+      <path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- Mobile hamburger -->
+  <button class="hamburger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" [class.open]="menuOpen">
+    <ul>
+      <li *ngFor="let item of navItems; let i = index"
+          [style.animation-delay]="(i * 0.08) + 's'">
+        <button (click)="scrollTo(item.anchor)">{{ item.label }}</button>
+      </li>
+    </ul>
+  </div>
+</nav>

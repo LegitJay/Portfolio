@@ -1,0 +1,48 @@
+<div class="works-section">
+  <div class="works-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">Selected Works</p>
+      <h2 class="section-title">The work<br>speaks <span class="accent">for itself.</span></h2>
+    </div>
+
+    <div class="works-grid">
+      <div
+        class="work-card"
+        *ngFor="let w of works; let i = index"
+        (mouseenter)="onHoverStart(i)"
+        (mouseleave)="onHoverEnd(i)">
+
+        <!-- Image / slideshow -->
+        <div class="card-img-wrap">
+          <img
+            [src]="currentImg(i)"
+            [alt]="w.title"
+            class="card-img">
+
+          <!-- Slideshow dots -->
+          <div class="slide-dots" *ngIf="hoverIntervalMap[i]">
+            <span
+              *ngFor="let img of w.images; let j = index"
+              class="slide-dot"
+              [class.active]="(hoverIndexMap[i] || 0) === j">
+            </span>
+          </div>
+
+          <!-- View link overlay -->
+          <a [href]="w.link" class="card-overlay" target="_blank" rel="noopener">
+            <span>View Project</span>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card info -->
+        <div class="card-info">
+          <span class="card-category">{{ w.category }}</span>
+          <h3 class="card-title">{{ w.title }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

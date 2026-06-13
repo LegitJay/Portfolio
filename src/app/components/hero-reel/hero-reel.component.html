@@ -1,0 +1,58 @@
+<div class="hero-reel">
+  <!-- Background reel images -->
+  <div class="reel-bg">
+    <div
+      *ngFor="let img of reelImages; let i = index"
+      class="reel-slide"
+      [class.active]="i === currentIndex"
+      [style.background-image]="'url(' + img.src + ')'">
+    </div>
+    <div class="reel-overlay"></div>
+  </div>
+
+  <!-- Progress dots -->
+  <div class="reel-dots">
+    <span
+      *ngFor="let img of reelImages; let i = index"
+      class="dot"
+      [class.active]="i === currentIndex">
+    </span>
+  </div>
+
+  <!-- Current label -->
+  <div class="reel-label">
+    <span class="label-text">{{ reelImages[currentIndex].label }}</span>
+  </div>
+
+  <!-- Hero copy -->
+  <div class="hero-content">
+    <!-- ── REPLACE: Your name and tagline ── -->
+    <p class="eyebrow">Creative Portfolio</p>
+    <h1 class="hero-title">
+      <span class="line">Crafting</span>
+      <span class="line accent">Experiences</span>
+      <span class="line">That Last.</span>
+    </h1>
+    <p class="hero-sub">
+      <!-- ── REPLACE: Your discipline/intro line ── -->
+      Designer & Developer · Based in the Philippines
+    </p>
+    <div class="hero-cta-row">
+      <button class="btn-primary" onclick="document.querySelector('#works').scrollIntoView({behavior:'smooth'})">
+        View Work
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="btn-ghost" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">
+        Let's Talk
+      </button>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
